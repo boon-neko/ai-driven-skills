@@ -1,0 +1,15 @@
+{
+  "name": "claude-orchestra",
+  "owner": {
+    "name": "amoru"
+  },
+  "description": "AC駆動開発フロー + マルチエージェント協調（Claude / Codex / Gemini）の plugin marketplace",
+  "plugins": [
+    {
+      "name": "orchestra",
+      "source": "./",
+      "description": "設計ステージ（要件定義→ドメイン知識→情報収集→動作洗い出し→システム設計→設計レビュー）と Codex/Gemini 協調の skills / hooks / agents",
+      "category": "workflow"
+    }
+  ]
+}
