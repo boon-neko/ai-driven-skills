@@ -2,8 +2,8 @@
 # Orchestra テンプレートを対象プロジェクトにコピー＆マージ
 #
 # 推奨: Claude Code plugin としての導入（コピー乖離が起きない）
-#   claude plugin marketplace add boon-neko/claude-orchestra
-#   claude plugin install orchestra@claude-orchestra
+#   claude plugin marketplace add boon-neko/ai-driven-skills
+#   claude plugin install orchestra@ai-driven-skills
 # このスクリプトは plugin を使わない場合のフォールバック。
 # plugin 導入時も .codex/.gemini 設定と lint-config.json は本スクリプトで配布する。
 

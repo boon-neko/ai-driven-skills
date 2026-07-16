@@ -55,10 +55,10 @@ orchestra は Claude Code plugin になっており、**このリポジトリを
 
 ```bash
 # marketplace を登録（GitHub repo — 登録時にクローンされる。ローカルパス指定も可）
-claude plugin marketplace add boon-neko/claude-orchestra
+claude plugin marketplace add boon-neko/ai-driven-skills
 
 # インストール（--scope user: 全プロジェクト / --scope project: このプロジェクトのみ）
-claude plugin install orchestra@claude-orchestra
+claude plugin install orchestra@ai-driven-skills
 ```
 
 - skills の**正式な呼び出し形は `/orchestra:<スキル名>`**（例: `/orchestra:flow-init`）。
@@ -76,10 +76,10 @@ claude plugin install orchestra@claude-orchestra
 
 ```bash
 # このリポジトリをクローン
-git clone https://github.com/boon-neko/claude-orchestra.git
+git clone https://github.com/boon-neko/ai-driven-skills.git
 
 # 対象プロジェクトのルートで実行
-/path/to/claude-orchestra/setup-orchestra.sh .
+/path/to/ai-driven-skills/setup-orchestra.sh .
 ```
 
 スクリプトは以下を行います：
