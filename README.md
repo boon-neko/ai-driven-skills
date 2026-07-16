@@ -66,7 +66,7 @@ claude plugin install orchestra@ai-driven-skills
 - 短い名前を直打ちした場合、組み込みコマンドと同名だと組み込みが優先される。
   そのため orchestra のスキル名は組み込みと衝突しない名前にしてある（`init` ではなく `flow-init`）
 - hooks は plugin が自動で有効化する（settings.json へのマージ不要）
-- 改善はこのリポジトリに push → 各現場で `claude plugin update orchestra` で反映
+- 改善はこのリポジトリに push → 各現場で `claude plugin update orchestra@ai-driven-skills` で反映
 - `.codex/` `.gemini/` 設定と `lint-config.json` は plugin に含まれないため、
   必要なら `setup-orchestra.sh` で別途配布する（hooks/skills のコピーはスキップしてよい）
 - 導入後、プロジェクトの規約設定として `/orchestra:flow-init` を実行する
