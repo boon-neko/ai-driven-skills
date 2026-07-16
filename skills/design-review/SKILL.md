@@ -60,12 +60,15 @@ Task tool parameters:
           Are error cases (E-x) realistic and complete?
        6. Design coverage: does the architecture (05) answer EVERY behavior case,
           especially error cases and concurrency? List unanswered cases.
-       7. Do non-goals conflict with anything in 02-05?
+       7. Invariant ownership: does every business rule / invariant (BR-x in 02)
+          have an assigned enforcement point in 05? Can any writer path
+          (batch, admin tools, migrations) bypass it?
+       8. Do non-goals conflict with anything in 02-05?
 
        Part 3 — Design quality:
-       8. Data model: mixed axes, normalization issues, scaling concerns
-       9. Fit with existing codebase patterns (per 03-research.md)
-       10. Risks and implementation order recommendations
+       9. Data model: mixed axes, normalization issues, scaling concerns
+       10. Fit with existing codebase patterns (per 03-research.md)
+       11. Risks and implementation order recommendations
 
        Return: APPROVE or REQUEST_CHANGES, with a numbered list of findings.
        For each finding, name the document that owns the fix (01/02/03/04/05).
