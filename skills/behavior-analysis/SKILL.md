@@ -52,7 +52,7 @@ Given / When / Then 形式で、入力と観測可能な結果を明記する。
 ```markdown
 # 動作一覧: {feature}
 
-> 対象要件: 01-requirements.md（AC-1〜AC-N）/ 業務ルール: 02-domain.md（BR-1〜BR-M）
+> feature: {feature} / rev: {N} / updated-by: behavior-analysis / inputs: 01@rev{X}, 02@rev{X}
 
 ## 正常系
 | ID | 対象AC | Given | When | Then |

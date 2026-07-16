@@ -36,7 +36,10 @@ ACを読み、「設計判断に必要だが今わかっていないこと」を
 
 ### 2. リポジトリ分析（Gemini via Subagent）
 
-Task tool でサブエージェントを起動し、Gemini でリポジトリ分析:
+**小規模なら直接分析でよい**: 関連コードが数ファイル・数百行以内に収まる場合は、
+サブエージェントを起動せず自分で読んで分析してよい（委譲はメインコンテキスト保護のための手段であり目的ではない）。
+
+それ以上の規模では、Task tool でサブエージェントを起動し、Gemini でリポジトリ分析:
 
 ```
 Task tool parameters:
@@ -79,7 +82,7 @@ Gemini CLI が使えない環境では、Explore サブエージェントによ�
 ```markdown
 # 情報収集: {feature}
 
-> 対象要件: 01-requirements.md（AC-1〜AC-N）
+> feature: {feature} / rev: {N} / updated-by: info-gathering / inputs: 01@rev{X}, 02@rev{X}
 
 ## 既存コード分析（Gemini）
 - 関連モジュール: {パスと役割}

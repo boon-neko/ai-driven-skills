@@ -32,7 +32,8 @@ metadata:
 
 ### 2. ユーザーへの質問
 
-`AskUserQuestion` で選択式を優先し、一度に1トピックずつ確認する:
+`AskUserQuestion` で選択式を優先し、一度に1トピックずつ確認する
+（軽微な機能・薄いドメインでは、複数トピックを1回の質問にまとめて往復を減らしてよい）:
 
 1. **用語の定義**: ACに登場する名詞は業務上何を指すか（例:「会員」は退会済みを含むか）
 2. **業務ルール**: 暗黙の前提・計算ルール・締め時刻などの決まりごと
@@ -48,7 +49,7 @@ metadata:
 ```markdown
 # ドメイン知識: {feature}
 
-> 対象要件: 01-requirements.md（AC-1〜AC-N）
+> feature: {feature} / rev: {N} / updated-by: domain-knowledge / inputs: 01@rev{X}
 
 ## 用語集
 | 用語 | 定義 | 備考（コード上の表現など） |

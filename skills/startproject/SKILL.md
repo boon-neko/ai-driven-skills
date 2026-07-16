@@ -4,6 +4,7 @@ description: |
   Start a new project/feature implementation with multi-agent collaboration.
   Runs the design stage (via the design wrapper skill), then task creation,
   persistence, and post-implementation spec compliance review.
+  Use when kicking off a new feature or task through the full design-to-implementation flow.
 metadata:
   short-description: Project kickoff with multi-agent collaboration
 ---
@@ -172,7 +173,7 @@ Task tool parameters:
 
 ### Option: Multi-Session Review
 
-大きな変更では、新しい Claude Code セッションに `git diff main...HEAD` と設計ドキュメントを
+大きな変更では、新しい Claude Code セッションに `git diff {MAIN_BRANCH}...HEAD` と設計ドキュメントを
 レビューさせると、実装セッションのバイアスがない視点が得られる。
 
 ### 完了報告フォーマット

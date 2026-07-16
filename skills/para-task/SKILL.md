@@ -67,6 +67,7 @@ Jira・Linear 等: 接続済み MCP サーバーで取得、なければユー�
   完了条件は `06-design-review.md` が APPROVE であること（内部工程には関知しない）
 - **Phase 2（Implementation Plan）**: 設計成果物から実装計画を作成（各ステップにAC番号付記）
 - **User Confirmation**: AC と計画をユーザーに提示し、明示的な承認を得る
+- **Phase 3（Task Creation）はタスクファイルが既に存在するためスキップ可**
 - **Phase 4 (Persist・省略不可)**: 承認後、要件定義と承認済み計画、設計ドキュメント
   （`.claude/docs/design/{feature}/`）へのパスをタスクファイルに書き戻す
   （Worktreeエージェントと最終レビューはこれらのファイルを参照する）

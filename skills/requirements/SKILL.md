@@ -5,6 +5,8 @@ description: |
   小タスクでACを素早く切りたいとき、Issue・客先要件書からのAC抽出、実装途中のスコープ変更時に使用。
   設計ステージの一工程としても、単体でも使える。
   Use when defining requirements or acceptance criteria, or clarifying what "done" means before implementation.
+metadata:
+  short-description: 要件定義（AC）の文書化（01-requirements.md）
 ---
 
 # Requirements Definition
