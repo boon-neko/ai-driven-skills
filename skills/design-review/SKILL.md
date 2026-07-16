@@ -4,7 +4,6 @@ description: |
   設計ステージの成果物（要件定義〜システム設計）を Reviewer が横断レビューする:
   ACの曖昧さ、ドキュメント間の整合、動作ケースの網羅、設計の穴、トレーサビリティ。
   設計ステージの最終工程として、または既存設計の妥当性確認に単体で使用。
-  design ラッパーの Step 6 からも呼ばれる。
   Use when reviewing design documents for consistency, coverage, and ambiguity before implementation.
 metadata:
   short-description: 設計レビュー（06-design-review.md）

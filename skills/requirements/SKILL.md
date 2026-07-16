@@ -3,7 +3,7 @@ name: requirements
 description: |
   機能・タスクの要件を受け入れ条件（AC）として文書化する。実装前に「完了の定義」を固定したいとき、
   小タスクでACを素早く切りたいとき、Issue・客先要件書からのAC抽出、実装途中のスコープ変更時に使用。
-  design ラッパーの Step 1 からも呼ばれる。
+  設計ステージの一工程としても、単体でも使える。
   Use when defining requirements or acceptance criteria, or clarifying what "done" means before implementation.
 ---
 
@@ -62,10 +62,10 @@ brainstormingスキルの手法に従う:
 - {今回のスコープから明示的に除外するもの。最低1つ書く}
 
 ## 検証方法
-| AC | 検証手段 | 対応ケース |
-|----|---------|-----------|
-| AC-1 | unit test | （behavior-analysis 後に記入） |
-| AC-2 | 手動確認: {具体的なコマンド・手順} | |
+| AC | 検証手段 |
+|----|---------|
+| AC-1 | unit test |
+| AC-2 | 手動確認: {具体的なコマンド・手順} |
 
 ## 未確認事項
 - {ユーザーが即答できなかった点・仮置きした前提。設計レビューまでに解消する}
@@ -76,7 +76,7 @@ brainstormingスキルの手法に従う:
 - **各ACは単体で検証可能であること**。「使いやすくする」のような曖昧な表現はNG → 観測可能な振る舞いに直す
 - **非ゴールを最低1つ書く**。実装レビューでのスコープクリープ検出はこれが基準になる
 - **検証方法はこの時点で決める**。「手動確認」になったACが、実装後の動作確認の手順そのものになる。
-  「対応ケース」列は `behavior-analysis` が埋める
+  AC と具体的な動作ケースの対応は `04-behavior.md` 側が持つ（このファイルは編集されない）
 - ACの数の目安: 小タスクは1〜3個、通常機能は3〜7個。7個を超えたらタスク分割を提案する
 
 ### 4. ユーザー確認
@@ -86,8 +86,8 @@ brainstormingスキルの手法に従う:
 
 ### 5. 永続化
 
-- フロー（design / startproject / sin-task / para-task）から呼ばれた場合 → `01-requirements.md` が正。
-  呼び出し元の Persist 工程でタスクファイルへも書き戻す
+- 設計ステージの一工程として使った場合 → `01-requirements.md` が正。
+  タスクファイルへの書き戻しは呼び出し元フローの Persist 工程が行う（このスキルは関知しない）
 - 単体で使った場合 → CLAUDE.md の Workflow Conventions にタスクファイルの場所があればそこへ、
   なければ `docs/plans/{YYYY-MM-DD}-{feature}.md` に保存する
 

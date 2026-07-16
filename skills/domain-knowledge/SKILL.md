@@ -3,7 +3,6 @@ name: domain-knowledge
 description: |
   対象機能のドメイン知識（用語・業務ルール・制約・関係者）を収集して文書化する。
   設計ステージの一工程として、または業務ドメインの理解が必要なタスクの前に単体で使用。
-  design ラッパーの Step 2 からも呼ばれる。
   Use when capturing domain terminology, business rules, or constraints before designing a feature.
 metadata:
   short-description: ドメイン知識の収集・文書化（02-domain.md）
@@ -79,8 +78,9 @@ metadata:
 
 ### 4. 要件へのフィードバック
 
-ドメイン知識の収集中にACの曖昧さ・矛盾が見つかったら、その場で `requirements` の変更手順に従い
-`01-requirements.md` を更新してユーザーに再確認する。
+ドメイン知識の収集中にACの曖昧さ・矛盾が見つかったら、`02-domain.md` 側で辻褄を合わせず、
+design-core の「修正責務の所在」に従い `requirements` の手順で `01-requirements.md` を修正して
+ユーザーに再確認する（単一書き手の原則）。
 
 ## このスキルがやらないこと
 

@@ -41,19 +41,12 @@ Phase 5: Spec Compliance & Quality Review（Reviewer）
 
 ## Phase 1: Design Stage
 
-**`design` スキル（ラッパー）を実行する。** 中身は6工程:
+**`design` スキル（ラッパー）を実行する。** 工程の順序・承認ゲート・規模（S/M/L）による省略は
+design スキルが規定し、成果物の契約（`.claude/docs/design/{feature}/01〜06`）は design-core が規定する。
+このスキルは内部工程に関知しない。
 
-| Step | スキル | 成果物 |
-|------|--------|--------|
-| 1 | `requirements` | `01-requirements.md`（AC・非ゴール・検証方法）＋ユーザー承認 |
-| 2 | `domain-knowledge` | `02-domain.md`（用語・業務ルール・制約） |
-| 3 | `info-gathering` | `03-research.md`（既存コード分析・技術調査） |
-| 4 | `behavior-analysis` | `04-behavior.md`（正常系 N-x / 異常系 E-x）＋検証方法表の具体化 |
-| 5 | `system-design` | `05-architecture.md`（構成・データモデル・データ管理）＋ユーザー承認 |
-| 6 | `design-review` | `06-design-review.md`（Reviewer 判定・トレーサビリティ表） |
-
-設計レビューが APPROVE になるまで Phase 2 に進まない。
-規模による工程の省略は、呼び出し元（sin-task / para-task）のトリアージ判定にのみ従う。
+- 呼び出し元（sin-task / para-task）から規模判定が渡されていればそのまま design に渡す
+- **完了条件: `06-design-review.md` が APPROVE**。満たすまで Phase 2 に進まない
 
 ---
 

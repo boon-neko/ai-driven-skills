@@ -3,7 +3,7 @@ name: system-design
 description: |
   システム構成とデータ管理方法を設計する: コンポーネント構成、データモデル（軸の混在・正規化チェック含む）、
   データフロー、エラー処理方式。設計ステージの一工程として、またはアーキテクチャ・データモデルの
-  検討が必要なときに単体で使用。design ラッパーの Step 5 からも呼ばれる。
+  検討が必要なときに単体で使用。
   Use when designing system architecture, components, data models, or data management strategy.
 metadata:
   short-description: システム構成・データ管理の設計（05-architecture.md）

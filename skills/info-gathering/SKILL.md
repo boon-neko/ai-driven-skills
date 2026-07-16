@@ -3,7 +3,7 @@ name: info-gathering
 description: |
   設計に必要な情報を収集する: 既存コードの構造・関連実装（Gemini によるリポジトリ分析）、
   ライブラリ・技術の調査、外部システムの仕様確認。設計ステージの一工程として、
-  または実装前の下調べとして単体で使用。design ラッパーの Step 3 からも呼ばれる。
+  または実装前の下調べとして単体で使用。
   Use when gathering information needed for design: existing code analysis, library research, external specs.
 metadata:
   short-description: 設計に必要な情報収集（03-research.md）

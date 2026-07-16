@@ -63,8 +63,8 @@ Jira・Linear 等: 接続済み MCP サーバーで取得、なければユー�
 
 **タスクファイルの内容に関わらず、以下の全Phaseを実行する。**
 
-- **Phase 1（Design Stage）**: `design` ラッパーで設計ステージをフル実行
-  （要件定義 → ドメイン知識 → 情報収集 → 動作洗い出し → システム設計 → 設計レビュー）
+- **Phase 1（Design Stage）**: `design` ラッパーを規模 L としてフル実行。
+  完了条件は `06-design-review.md` が APPROVE であること（内部工程には関知しない）
 - **Phase 2（Implementation Plan）**: 設計成果物から実装計画を作成（各ステップにAC番号付記）
 - **User Confirmation**: AC と計画をユーザーに提示し、明示的な承認を得る
 - **Phase 4 (Persist・省略不可)**: 承認後、要件定義と承認済み計画、設計ドキュメント
