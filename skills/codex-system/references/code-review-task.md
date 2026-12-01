@@ -68,7 +68,8 @@ Well-implemented points
 ## Example Invocation
 
 ```bash
-codex exec --sandbox read-only --full-auto "
+CODEX_ERR="$(mktemp)"
+codex exec --sandbox read-only -m gpt-6.2-astra "
 Review this code change:
 
 ## Changes
@@ -83,7 +84,7 @@ $(git diff HEAD~1)
 - pydantic: Use Field() for validation, avoid root validators
 
 [Review checklist as above...]
-" 2>/dev/null
+" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 ```
 
 ## When to Use

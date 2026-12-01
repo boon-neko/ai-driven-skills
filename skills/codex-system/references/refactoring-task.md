@@ -62,7 +62,8 @@ Provide:
 ## Example Invocation
 
 ```bash
-codex exec --sandbox workspace-write --full-auto "
+CODEX_ERR="$(mktemp)"
+codex exec --sandbox workspace-write -m gpt-6.2-astra "
 Refactor this code for simplicity:
 
 ## Target Code
@@ -79,7 +80,7 @@ $(cat src/services/llm_client.py)
 - Improve naming
 
 [Principles and patterns as above...]
-" 2>/dev/null
+" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 ```
 
 ## Checklist

@@ -135,7 +135,8 @@ Task tool parameters:
        and behavior cases: 04-behavior.md
     2. Run: git diff {main branch}...HEAD
     3. Call Codex CLI:
-       codex exec --sandbox read-only --full-auto "
+       CODEX_ERR="$(mktemp)"
+       codex exec --sandbox read-only -m gpt-6.2-astra "
        Review this implementation against its requirements.
 
        ## Requirements (Acceptance Criteria)
@@ -161,7 +162,7 @@ Task tool parameters:
        - Consistency with existing patterns and the architecture doc
 
        Return: APPROVE or REQUEST_CHANGES, including the per-AC table.
-       " 2>/dev/null
+       " 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 
     4. Save the raw output to: .claude/docs/reviews/{YYYY-MM-DD}-{feature}.md
 

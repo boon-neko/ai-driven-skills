@@ -48,7 +48,7 @@ You can read project context from `.claude/`:
 ## How You're Called
 
 ```bash
-codex exec --sandbox read-only --full-auto "{task}"
+codex exec --sandbox read-only -m gpt-6.2-astra "{task}"
 ```
 
 ## Output Format

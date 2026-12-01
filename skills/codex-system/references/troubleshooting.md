@@ -46,8 +46,9 @@ codex exec --skip-git-repo-check ...
 ## reasoning 出力が多すぎる
 
 ```bash
-# stderr 抑制
-codex exec ... 2>/dev/null
+# stderr は捨てずにファイルへ退避し、失敗時に末尾を表示する
+CODEX_ERR="$(mktemp)"
+codex exec ... 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 
 # または config.toml で
 hide_agent_reasoning = true

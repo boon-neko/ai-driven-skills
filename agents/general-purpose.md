@@ -54,10 +54,12 @@ When design decisions, debugging, or deep analysis is needed:
 
 ```bash
 # Analysis (read-only)
-codex exec --sandbox read-only --full-auto "{question}" 2>/dev/null
+CODEX_ERR="$(mktemp)"
+codex exec --sandbox read-only -m gpt-6.2-astra "{question}" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 
 # Implementation work (can write files)
-codex exec --sandbox workspace-write --full-auto "{task}" 2>/dev/null
+CODEX_ERR="$(mktemp)"
+codex exec --sandbox workspace-write -m gpt-6.2-astra "{task}" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 ```
 
 **When to call Codex:**

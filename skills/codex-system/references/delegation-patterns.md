@@ -38,11 +38,11 @@
 ### Pattern 1: アーキテクチャレビュー
 
 ```bash
+CODEX_ERR="$(mktemp)"
 codex exec \
-  --model gpt-5-codex \
   --config model_reasoning_effort="high" \
   --sandbox read-only \
-  --full-auto \
+  -m gpt-6.2-astra \
   "Review the architecture of src/auth/ module. Focus on:
    1. Single Responsibility adherence
    2. Dependency direction (should flow inward)
@@ -50,17 +50,17 @@ codex exec \
    4. Extensibility for future auth providers
 
    Related files: src/auth/**/*.py
-   Constraints: Must maintain backward compatibility" 2>/dev/null
+   Constraints: Must maintain backward compatibility" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 ```
 
 ### Pattern 2: 失敗ベース委譲
 
 ```bash
+CODEX_ERR="$(mktemp)"
 codex exec \
-  --model gpt-5-codex \
   --config model_reasoning_effort="high" \
   --sandbox read-only \
-  --full-auto \
+  -m gpt-6.2-astra \
   "This bug has resisted 2 fix attempts:
 
    Symptom: Race condition in user session handling
@@ -72,17 +72,17 @@ codex exec \
    Please analyze from fresh perspective:
    - What root cause might we be missing?
    - Are there architectural issues causing this?
-   - What alternative approaches should we consider?" 2>/dev/null
+   - What alternative approaches should we consider?" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 ```
 
 ### Pattern 3: パフォーマンス最適化
 
 ```bash
+CODEX_ERR="$(mktemp)"
 codex exec \
-  --model gpt-5-codex \
   --config model_reasoning_effort="xhigh" \
   --sandbox read-only \
-  --full-auto \
+  -m gpt-6.2-astra \
   "Optimize the algorithm in src/data/aggregator.py:
 
    Current: O(n²) nested loops for data aggregation
@@ -96,17 +96,17 @@ codex exec \
    Provide:
    1. Optimized implementation
    2. Complexity analysis
-   3. Benchmark comparison approach" 2>/dev/null
+   3. Benchmark comparison approach" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 ```
 
 ### Pattern 4: セキュリティ監査
 
 ```bash
+CODEX_ERR="$(mktemp)"
 codex exec \
-  --model gpt-5-codex \
   --config model_reasoning_effort="xhigh" \
   --sandbox read-only \
-  --full-auto \
+  -m gpt-6.2-astra \
   "Security audit of src/api/auth.py:
 
    Check for:
@@ -121,7 +121,7 @@ codex exec \
    - CRITICAL: Must fix immediately
    - HIGH: Fix before release
    - MEDIUM: Address in next sprint
-   - LOW: Tech debt" 2>/dev/null
+   - LOW: Tech debt" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 ```
 
 ## 委譲しないケース

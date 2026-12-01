@@ -114,7 +114,7 @@ def main():
                     "additionalContext": (
                         f"[Agent Routing] Detected '{trigger}' - this task may benefit from "
                         "Codex CLI's deep reasoning capabilities. Consider: "
-                        "`codex exec --sandbox read-only --full-auto "
+                        "`codex exec --sandbox read-only -m gpt-6.2-astra "
                         '"{task description}"` for design decisions, debugging, or complex analysis.'
                     )
                 }

@@ -42,7 +42,8 @@ Task tool parameters:
 
     1. Read all files under .claude/docs/design/{feature}/
     2. Call Codex CLI:
-       codex exec --sandbox read-only --full-auto "
+       CODEX_ERR="$(mktemp)"
+       codex exec --sandbox read-only -m gpt-6.2-astra "
        Review this design document set for a feature before implementation.
 
        ## Documents
@@ -72,7 +73,7 @@ Task tool parameters:
 
        Return: APPROVE or REQUEST_CHANGES, with a numbered list of findings.
        For each finding, name the document that owns the fix (01/02/03/04/05).
-       " 2>/dev/null
+       " 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 
     3. Save the raw output to: .claude/docs/reviews/{YYYY-MM-DD}-{feature}-design.md
 

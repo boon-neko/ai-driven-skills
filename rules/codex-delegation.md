@@ -89,9 +89,10 @@ Task tool parameters:
     {Task description}
 
     Call Codex CLI:
-    codex exec --sandbox read-only --full-auto "
+    CODEX_ERR="$(mktemp)"
+    codex exec --sandbox read-only -m gpt-6.2-astra "
     {Question for Codex}
-    " 2>/dev/null
+    " 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 
     Return CONCISE summary:
     - Key recommendation
@@ -107,7 +108,8 @@ Only use direct Bash call when:
 
 ```bash
 # Only for simple queries
-codex exec --sandbox read-only --full-auto "Brief question" 2>/dev/null
+CODEX_ERR="$(mktemp)"
+codex exec --sandbox read-only -m gpt-6.2-astra "Brief question" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 ```
 
 ### Sandbox Modes
@@ -116,6 +118,10 @@ codex exec --sandbox read-only --full-auto "Brief question" 2>/dev/null
 |------|---------|----------|
 | Analysis | `read-only` | Design review, debugging analysis, trade-offs |
 | Work | `workspace-write` | Implement, fix, refactor (subagent recommended) |
+
+> **注記**: レビュー・調査・設計相談は必ず Astra 系モデルを `-m` で明示する（現行: `gpt-6.2-astra`）。
+> `--full-auto` は Codex CLI 0.172.0 で廃止済みのため使わない。
+> モデル ID を更新するときは `grep -rn "gpt-6.2-astra"` で全箇所を置換する。
 
 **Language protocol:**
 1. Ask Codex in **English**

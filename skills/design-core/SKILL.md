@@ -120,7 +120,7 @@ APPROVE 後に `01`〜`05` が変更されたら完了状態は無効（再レ�
 
 | Reviewer | 実行方法 |
 |----------|----------|
-| `codex`（デフォルト） | サブエージェント経由で `codex exec --sandbox read-only --full-auto "..."` を実行 |
+| `codex`（デフォルト） | サブエージェント経由で `codex exec --sandbox read-only -m gpt-6.2-astra "..."` を実行 |
 | `claude-subagent` | サブエージェント（general-purpose）に**レビュープロンプトを直接実行**させる。Codex CLI が使えない現場向け。実装・設計の経緯を知らない新しいコンテキストである点が重要 |
 | `human` | レビュー資料（設計ドキュメント・チェック観点）を整形してユーザーに提示し、判定を待つ |
 

@@ -18,12 +18,15 @@ from pathlib import Path
 
 def extract_codex_prompt(command: str) -> str | None:
     """codex execコマンドからプロンプトを抽出する."""
-    # パターン: codex exec ... "prompt" または codex exec ... 'prompt'
+    # パターン: codex exec [オプション...] "prompt" または 'prompt'
+    # 旧形式（--full-auto 付き / 2>/dev/null 付き）にも引き続きマッチさせる
+    # 新形式は後ろに 2>"$CODEX_ERR" 等が続くことがあるが、引用符で囲まれた最初の
+    # プロンプトだけを取り出すため末尾の記述には依存しない
     patterns = [
         r'codex\s+exec\s+.*?--full-auto\s+"([^"]+)"',
         r"codex\s+exec\s+.*?--full-auto\s+'([^']+)'",
-        r'codex\s+exec\s+.*?"([^"]+)"\s*2>/dev/null',
-        r"codex\s+exec\s+.*?'([^']+)'\s*2>/dev/null",
+        r'codex\s+exec\s+(?:.*?\s)?"([^"]+)"',
+        r"codex\s+exec\s+(?:.*?\s)?'([^']+)'",
     ]
     for pattern in patterns:
         match = re.search(pattern, command, re.DOTALL)
@@ -48,7 +51,8 @@ def extract_gemini_prompt(command: str) -> str | None:
 
 def extract_model(command: str) -> str | None:
     """コマンドからモデル名を抽出する."""
-    match = re.search(r"--model\s+(\S+)", command)
+    # -m と --model の両方を拾う
+    match = re.search(r"(?:^|\s)(?:-m|--model)[\s=](\S+)", command)
     return match.group(1) if match else None
 
 

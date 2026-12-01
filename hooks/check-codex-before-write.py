@@ -159,7 +159,7 @@ def main():
                         "**Recommended**: Use Task tool with subagent_type='general-purpose' "
                         "to preserve main context. "
                         "(Direct call OK for quick questions: "
-                        "`codex exec --sandbox read-only --full-auto '...'`)"
+                        "`codex exec --sandbox read-only -m gpt-6.2-astra '...'`)"
                     )
                 }
             }

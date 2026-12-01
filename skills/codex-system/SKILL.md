@@ -59,9 +59,10 @@ Task tool parameters:
 - prompt: |
     Consult Codex about: {topic}
 
-    codex exec --sandbox read-only --full-auto "
+    CODEX_ERR="$(mktemp)"
+    codex exec --sandbox read-only -m gpt-6.2-astra "
     {question for Codex}
-    " 2>/dev/null
+    " 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 
     Return CONCISE summary (key recommendation + rationale).
     レビュー依頼の場合: 判定（PASS/FAIL・REQUEST_CHANGES理由）は verbatim で返し、
@@ -73,7 +74,8 @@ Task tool parameters:
 - **判定は要約しない**: per-AC PASS/FAIL や REQUEST_CHANGES の理由は **verbatim** で返す（要約は補足のみ）
 - **生出力の保全**: レビュー生出力を `.claude/docs/reviews/` に保存してから返す
 - **fail-closed**: codex 実行が失敗したら静かにスキップしない。フォールバック（claude-subagent 等）は
-  ユーザーに明示して承認を得る
+  ユーザーに明示して承認を得る。`CODEX_FAILED` が出た、または出力が空の場合はレビュー未実施として扱い、
+  指摘なしと解釈しない
 - **モデルはエイリアスのみ**（haiku/sonnet 等）。バージョン付きモデルIDを書かない
 
 ### Direct Call (Short Questions Only)
@@ -81,7 +83,8 @@ Task tool parameters:
 For quick questions expecting 1-2 sentence answers:
 
 ```bash
-codex exec --sandbox read-only --full-auto "Brief question" 2>/dev/null
+CODEX_ERR="$(mktemp)"
+codex exec --sandbox read-only -m gpt-6.2-astra "Brief question" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 ```
 
 ### Workflow (Subagent)
@@ -89,6 +92,10 @@ codex exec --sandbox read-only --full-auto "Brief question" 2>/dev/null
 1. **Spawn subagent** with Codex consultation prompt
 2. **Continue your work** → Subagent runs in parallel
 3. **Receive summary** → Subagent returns concise insights
+
+> **注記**: レビュー・調査・設計相談は必ず Astra 系モデルを `-m` で明示する（現行: `gpt-6.2-astra`）。
+> `--full-auto` は Codex CLI 0.172.0 で廃止済みのため使わない。
+> モデル ID を更新するときは `grep -rn "gpt-6.2-astra"` で全箇所を置換する。
 
 ### Sandbox Modes
 
@@ -109,7 +116,8 @@ codex exec --sandbox read-only --full-auto "Brief question" 2>/dev/null
 ### Design Review
 
 ```bash
-codex exec --sandbox read-only --full-auto "
+CODEX_ERR="$(mktemp)"
+codex exec --sandbox read-only -m gpt-6.2-astra "
 Review this design approach for: {feature}
 
 Context:
@@ -120,13 +128,14 @@ Evaluate:
 2. Alternative approaches?
 3. Potential issues?
 4. Recommendations?
-" 2>/dev/null
+" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 ```
 
 ### Debug Analysis
 
 ```bash
-codex exec --sandbox read-only --full-auto "
+CODEX_ERR="$(mktemp)"
+codex exec --sandbox read-only -m gpt-6.2-astra "
 Debug this issue:
 
 Error: {error message}
@@ -134,7 +143,7 @@ Code: {relevant code}
 Context: {what was happening}
 
 Analyze root cause and suggest fixes.
-" 2>/dev/null
+" 2>"$CODEX_ERR" || { echo "CODEX_FAILED (exit $?)"; tail -n 20 "$CODEX_ERR"; }
 ```
 
 ### Code Review
